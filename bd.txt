@@ -1,0 +1,117 @@
+// InventarioDB
+
+Table Roles {
+  id_rol int [pk]
+  nombre varchar
+  descripcion varchar
+}
+
+Table Usuarios {
+  id_usuario int [pk]
+  nombre varchar
+  correo varchar
+  contraseña varchar
+  id_rol int [ref: > Roles.id_rol]
+  estado bit
+}
+
+Table Clientes {
+  id_cliente int [pk]
+  documento varchar
+  nombres varchar
+  direccion varchar
+  telefono varchar
+  estado bit
+}
+
+Table Categorias {
+  id_categoria int [pk]
+  nombre varchar
+  descripcion varchar
+  estado bit
+}
+
+Table Proveedores {
+  id_proveedor int [pk]
+  razon_social varchar
+  contacto varchar
+  telefono varchar
+  direccion varchar
+  estado bit
+}
+
+Table Productos {
+  id_producto int [pk]
+  nombre varchar
+  descripcion varchar
+  imagen varchar // URL o nombre de archivo
+  precio_compra decimal
+  precio_venta decimal
+  stock int
+  id_categoria int [ref: > Categorias.id_categoria]
+  estado bit
+}
+
+Table Compras {
+  id_compra int [pk]
+  fecha datetime
+  id_proveedor int [ref: > Proveedores.id_proveedor]
+  id_usuario int [ref: > Usuarios.id_usuario]
+  monto_total decimal
+}
+
+Table Ventas {
+  id_venta int [pk]
+  fecha datetime
+  id_cliente int [ref: > Clientes.id_cliente]
+  id_usuario int [ref: > Usuarios.id_usuario]
+  monto_total decimal
+}
+
+Table Detalle_ventas {
+  id_detalle int [pk]
+  id_venta int [ref: > Ventas.id_venta]
+  id_producto int [ref: > Productos.id_producto]
+  cantidad int
+  precio_unitario decimal
+  subtotal decimal
+}
+
+
+Project
+Gradle - GroovyGradle - KotlinMaven
+Language
+JavaKotlinGroovy
+Spring Boot
+4.0.0 (SNAPSHOT)4.0.0 (RC1)3.5.8 (SNAPSHOT)3.5.73.4.12 (SNAPSHOT)3.4.11
+Project Metadata
+Group
+com.example
+Artifact
+ProyectoFinalBD
+Name
+ProyectoFinalBD
+Description
+Demo project for Spring Boot
+Package name
+com.example.ProyectoFinalBD
+Packaging
+JarWar
+Java
+252117
+DependenciesAdd dependencies...Ctrl + b
+Spring Web Web
+Build web, including RESTful, applications using Spring MVC. Uses Apache Tomcat as the default embedded container.
+Spring Boot DevTools Developer Tools
+Provides fast application restarts, LiveReload, and configurations for enhanced development experience.
+Spring Data JPA SQL
+Persist data in SQL stores with Java Persistence API using Spring Data and Hibernate.
+Lombok Developer Tools
+Java annotation library which helps to reduce boilerplate code.
+MS SQL Server Driver SQL
+A JDBC and R2DBC driver that provides access to Microsoft SQL Server and Azure SQL Database from any Java application.
+Spring Security Security
+Highly customizable authentication and access-control framework for Spring applications.
+Validation I/O
+Bean Validation with Hibernate validator.
+GenerateCtrl + ⏎ExploreCtrl + Space...
